@@ -623,6 +623,28 @@ window.JB_EVENTS = [
   }
  },
  {
+  "id": "disrupted-2026",
+  "title": "DISRUPTED Conference 2026, with Fred Voccola",
+  "start": "2026-12-02T13:30",
+  "end": "2026-12-02T21:00",
+  "venue": "Frost Science",
+  "area": "Downtown",
+  "host": "The Coming Disruption / Fred Voccola",
+  "url": "https://www.thecomingdisruption.com/request-invitation",
+  "label": "thecomingdisruption.com",
+  "access": "Invite-only, each request reviewed",
+  "price": "Free",
+  "chapter": "Founder",
+  "why": "Simpro Group's Fred Voccola hosts an afternoon of hard questions about AI: private equity, defense, cybersecurity, and what a $200,000 degree is worth now, with the presidents of FIU and Miami Dade College on that panel. Request an invitation: it's free, and each request is reviewed. The talks end at 6:20. Stay for the reception, where the conversations finish.",
+  "local": false,
+  "vibe": [
+   "Social",
+   "Daytime"
+  ],
+  "top": true,
+  "directions": true
+ },
+ {
   "id": "ifc",
   "title": "Investor Founder Connect: Miami",
   "start": "2026-12-02T17:30",
