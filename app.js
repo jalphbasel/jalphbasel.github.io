@@ -135,6 +135,63 @@
   if (calm()) syncVideo();
   matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change", syncVideo);
 
+  // ---------- free rides: each operator's own page, read Dec 1 (data/research.jsonl, transit-*) ----------
+  const ALLD = [0, 1, 2, 3, 4, 5, 6], MON_SAT = [1, 2, 3, 4, 5, 6], WKDAY = [1, 2, 3, 4, 5];
+  const hm = (x) => { const [h, m] = x.split(":").map(Number); return h * 60 + m; };
+  const span = (days, a, b) => ({ days, a: hm(a), b: hm(b) });
+  const ART_WEEK = (k) => (k >= "2026-11-30" && k <= "2026-12-05" ? [[hm("10:00"), hm("24:00")]] : k === "2026-12-06" ? [[hm("10:00"), hm("22:00")]] : []);
+  const TROLLEY = "https://www.miamigov.com/trolley/", FREEBEE = "https://ridefreebee.com/service-areas", MBW = "https://www.miamibeachfl.gov/art-week-miami-beach/artweek-free-transportation/";
+  const RIDES = {
+    mover: { name: "Metromover", url: "https://www.miamidade.gov/global/transportation/metromover.page", spans: [span(ALLD, "5:30", "22:00")] },
+    tWyn: { name: "Miami Trolley, Wynwood route", url: TROLLEY, spans: [span(MON_SAT, "6:30", "23:00")] },
+    tLH: { name: "Miami Trolley, Little Haiti route", url: TROLLEY, spans: [span(MON_SAT, "6:30", "20:00"), span([0], "8:00", "20:00")] },
+    tAll: { name: "Miami Trolley, Allapattah route", url: TROLLEY, spans: [span(MON_SAT, "6:30", "23:00"), span([0], "8:00", "20:00")] },
+    tBis: { name: "Miami Trolley, Biscayne route", url: TROLLEY, spans: [span(MON_SAT, "6:30", "24:00"), span([0], "8:00", "20:00")] },
+    tBri: { name: "Miami Trolley, Brickell route", url: TROLLEY, spans: [span(MON_SAT, "6:30", "23:00"), span([0], "8:00", "20:00")] },
+    tOvr: { name: "Miami Trolley, Overtown route", url: TROLLEY, spans: [span(WKDAY, "6:30", "19:00")] },
+    mbt: { name: "Miami Beach Trolley", url: "https://www.miamibeachfl.gov/city-hall/transportation/trolley/", spans: [span(ALLD, "8:00", "23:00")], extra: (k) => (k >= "2026-12-02" && k <= "2026-12-05" ? [[hm("8:00"), hm("24:00")]] : []) },
+    fWyn: { name: "Freebee, Wynwood zone", url: FREEBEE, spans: [span([1, 2, 3], "11:00", "22:00"), span([4, 5, 6, 0], "11:00", "23:00")] },
+    fDB: { name: "Freebee, Downtown-Brickell zone", url: FREEBEE, spans: [span([1, 2, 3, 4], "8:30", "19:30"), span([5], "8:30", "23:30"), span([6], "10:00", "23:30"), span([0], "10:00", "19:00")] },
+    fAll: { name: "Freebee, Allapattah zone", url: FREEBEE, spans: [span(WKDAY, "7:00", "12:00"), span(WKDAY, "14:00", "19:00"), span([6, 0], "9:00", "19:00")] },
+    fMid: { name: "Freebee, Mid-Beach zone", url: FREEBEE, spans: [span(WKDAY, "6:30", "22:00"), span([6], "8:00", "22:00"), span([0], "8:00", "20:00")] },
+    taxi: { name: "Art Week water taxi", url: MBW, spans: [], extra: ART_WEEK, where: "Venetian Marina (1635 N Bayshore Dr) to Sunset Harbour" },
+    shDD: { name: "Art Week shuttle to the Convention Center", url: MBW, spans: [], extra: ART_WEEK, where: "from NE 38th St in the Design District" },
+    shSB: { name: "South Beach Art Shuttle", url: MBW, spans: [], extra: ART_WEEK, where: "Collins Ave at 10th to 11th St" },
+    shMB: { name: "Mid Beach Art Shuttle", url: MBW, spans: [], extra: ART_WEEK, where: "on Collins and Royal Palm" },
+    shHub: { name: "Art Week shuttles", url: MBW, spans: [], extra: ART_WEEK, where: "all four stop at Convention Center Dr and 18th St" },
+  };
+  const AREA_RIDES = {
+    "Downtown": ["mover", "fDB", "tBis"], "Brickell / Downtown": ["mover", "fDB", "tBri", "tBis"], "Edgewater": ["taxi", "tBis"],
+    "Wynwood": ["tWyn", "fWyn"], "Design District": ["shDD", "tLH"], "Little Haiti": ["tLH"], "Allapattah": ["tAll", "fAll"], "Overtown": ["tOvr"],
+    "Miami Beach": ["mbt"], "South Beach": ["mbt", "shSB"], "Mid-Beach": ["mbt", "shMB", "fMid"], "North Beach": ["mbt"],
+  };
+  const MUSEUM_PARK = /Perez Art Museum|PAMM|Frost|Ferre Park/i;
+  const ridesOf = (e) => { const r = [...(AREA_RIDES[e.area] || [])]; if (/Convention Center/i.test(e.venue)) r.unshift("shHub"); if (MUSEUM_PARK.test(e.venue) && !r.includes("mover")) r.unshift("mover"); return r; };
+  const etOf = (t) => { const x = new Date(t.getTime() - 5 * 3600e3); return { k: x.toISOString().slice(0, 10), day: x.getUTCDay(), m: x.getUTCHours() * 60 + x.getUTCMinutes() }; };
+  const runsAt = (id, t) => { const o = RIDES[id], p = etOf(t); return o.spans.filter((x) => x.days.includes(p.day)).map((x) => [x.a, x.b]).concat(o.extra ? o.extra(p.k) : []).some(([a, b]) => p.m >= a && p.m < b); };
+  const rideLabel = (id, e) => { const o = RIDES[id]; if (id === "mover" && e && MUSEUM_PARK.test(e.venue)) return "Metromover, Museum Park station"; return o.where ? `${o.name}, ${o.where}` : o.name; };
+  function rideLine(e) {
+    const ids = ridesOf(e); if (!ids.length) return "";
+    const s = multi(e) ? null : d(e.start), on = s ? ids.filter((id) => runsAt(id, s)) : ids;
+    if (!on.length) return `<p class="ride">The free rides near here aren't running at ${fmtT(s)}.</p>`;
+    return `<p class="ride"><strong>Free ride:</strong> ${on.slice(0, 3).map((id) => `<a href="${RIDES[id].url}" target="_blank" rel="noopener">${esc(rideLabel(id, e))}</a>`).join(" · ")}. <a href="#rides">All free rides</a></p>`;
+  }
+  const BEACH_SIDE = (e) => /Beach/.test(e.area);
+  const MOVER_AREA = (e) => ["Downtown", "Brickell / Downtown"].includes(e.area) || MUSEUM_PARK.test(e.venue);
+  function hopRide(A, B, t) {
+    const ok = (id) => runsAt(id, t);
+    if (MOVER_AREA(A) && MOVER_AREA(B) && ok("mover")) return "Metromover";
+    if (BEACH_SIDE(A) && BEACH_SIDE(B) && ok("mbt")) return "the Miami Beach Trolley";
+    if (BEACH_SIDE(A) !== BEACH_SIDE(B)) {
+      const main = BEACH_SIDE(A) ? B : A, beach = BEACH_SIDE(A) ? A : B, conv = /Convention Center/i.test(beach.venue);
+      const onward = conv ? "" : ok("mbt") ? ", then the Miami Beach Trolley" : "";
+      if (main.area === "Design District" && ok("shDD")) return `the Art Week shuttle between the Design District and the Convention Center${onward}`;
+      if (["Edgewater", "Downtown", "Brickell / Downtown"].includes(main.area) && ok("taxi")) return `the Art Week water taxi between Venetian Marina and Sunset Harbour, with its shuttle to the Convention Center${onward}`;
+    }
+    const shared = ridesOf(A).filter((id) => ridesOf(B).includes(id) && ok(id));
+    return shared.length ? RIDES[shared[0]].name : "";
+  }
+
   // ---------- one row: a wall label that opens ----------
   const timeLabel = (e) => (multi(e) ? `Daily to ${fmtD(d(e.end)).replace(/^\w+, /, "")}` : fmtT(d(e.start)));
   function rowHTML(e, o = {}) {
@@ -149,6 +206,7 @@
       <div class="label">
         <p class="why">${esc(e.why)}</p>
         <p class="meta">${esc(ROOMS[e.chapter].replace(/\.$/, ""))}. ${multi(e) ? `${fmtD(d(e.start))} to ${fmtD(d(e.end))}` : `${fmtD(d(e.start))}, ${fmtT(d(e.start))}${e.end ? " to " + fmtT(endOf(e)) : ""}`}. ${esc(e.host)}${e.price ? ". " + esc(e.price) : ""}.${!e.end && !multi(e) ? " No end time posted." : ""}</p>
+        ${rideLine(e)}
         <div class="acts">
           ${e.directions ? `<a class="btn btn-small" href="${esc(mapsURL(e))}" target="_blank" rel="noopener">Take me there</a>` : ""}
           ${e.url ? `<a class="textlink" href="${esc(e.url)}" target="_blank" rel="noopener">${host}</a>` : ""}
@@ -245,13 +303,19 @@
   };
   const hoodOf = (a) => (a === "MiMo / Upper East Side" ? "Upper East Side" : a === "Brickell / Downtown" ? "Downtown" : a);
   let hood = "";
+  const hoodRides = (h) => {
+    const ids = [...new Set(Object.entries(AREA_RIDES).filter(([a]) => hoodOf(a) === h).flatMap(([, v]) => v))];
+    return ids.length ? `<p class="small hood-rides"><strong>Free rides here:</strong> ${ids.map((id) => esc(rideLabel(id))).join(" · ")}. <a href="#rides">Hours and stops</a></p>` : "";
+  };
   function drawMap() {
     const counts = {}; for (const e of EV) { const h = hoodOf(e.area); if (HOODS[h]) counts[h] = (counts[h] || 0) + 1; }
     $("#mapsvg").innerHTML = `<rect class="water" x="0" y="0" width="360" height="640"/>
       <path class="land" d="M0 0H212C216 140 208 300 216 430C220 510 208 580 202 640H0Z"/>
       <path class="land" d="M266 0H322C324 180 326 360 318 640H262C270 470 262 360 270 210C272 120 262 60 266 0Z"/>
       <ellipse class="land" cx="238" cy="470" rx="12" ry="5"/>
-      <text class="wl" transform="translate(240 300) rotate(-90)" text-anchor="middle">Biscayne Bay</text>
+      <text class="wl" transform="translate(240 70) rotate(-90)" text-anchor="middle">Biscayne Bay</text>
+      <path class="rl" d="M188 263C236 258 258 300 278 360"/><text class="rlt" x="244" y="340" text-anchor="middle">shuttle</text>
+      <path class="rl" d="M206 398C228 389 248 383 268 379"/><text class="rlt" x="234" y="376" text-anchor="middle">water taxi</text>
       <text class="wl" transform="translate(344 330) rotate(-90)" text-anchor="middle">Atlantic</text>` +
       Object.entries(HOODS).filter(([h]) => counts[h]).map(([h, [x, y]]) => {
         const r = 10 + Math.sqrt(counts[h]) * 3.2;
@@ -260,7 +324,7 @@
           <text class="nm" x="${x}" y="${(y + r + 12).toFixed(1)}">${esc(h)}</text></g>`;
       }).join("");
     const items = hood ? EV.filter((e) => hoodOf(e.area) === hood) : [];
-    $("#hood").innerHTML = hood ? `<h3>${esc(hood)}</h3>${HOODTXT[hood] ? `<p>${esc(HOODTXT[hood])}</p>` : ""}<p class="small">${items.length} ${items.length === 1 ? "room" : "rooms"} here this week, listed below. <button type="button" class="textlink" id="hood-clear">Show the whole map</button></p>` : "";
+    $("#hood").innerHTML = hood ? `<h3>${esc(hood)}</h3>${HOODTXT[hood] ? `<p>${esc(HOODTXT[hood])}</p>` : ""}${hoodRides(hood)}<p class="small">${items.length} ${items.length === 1 ? "room" : "rooms"} here this week, listed below. <button type="button" class="textlink" id="hood-clear">Show the whole map</button></p>` : "";
     $("#map-hint").hidden = !!hood;
     $("#hood-list").innerHTML = items.map((e) => rowHTML(e, { time: multi(e) ? "Daily" : fmtD(d(e.start)).replace(/,.*/, "") + " " + fmtT(d(e.start)) })).join("");
   }
@@ -411,7 +475,7 @@
     $("#p-route-n").textContent = route.length ? `${numWord(route.length, true)} ${route.length === 1 ? "stop" : "stops"} for ${/^[aeiou]/.test(adj) ? "an" : "a"} ${adj} ${weekday(ps.day)}, in order, below.` : "Nothing fits. Loosen one thing: another mood, or include invite-only.";
     $("#route").innerHTML = route.map((it, i) => {
       const how = it.fill === "show" ? "Open all day; this is just a good slot." : it.fill === "drop" ? `Drop in, open until ${fmtT(endOf(it.e))}.` : it.e.end ? `Until ${fmtT(it.t)}.` : "No end time posted.";
-      return `${i ? `<li class="hop" aria-hidden="true">About 30 minutes to the next one</li>` : ""}<li class="stop${it.fill ? " fill" : ""}"><span class="r-time">${fmtT(it.s)}</span><span><a class="r-title" href="#e-${esc(it.e.id)}" data-open="${esc(it.e.id)}">${esc(it.e.title)}</a><span class="r-where">${esc(it.e.venue)}${it.e.area ? ", " + esc(it.e.area) : ""}. ${how}${it.off ? " A change of pace." : ""}${it.w >= 30 ? ` Outdoors: ${it.w}% chance of rain.` : ""} ${esc(it.e.access)}.</span></span></li>`;
+      return `${i ? ((ride) => `<li class="hop"${ride ? "" : ' aria-hidden="true"'}>About 30 minutes to the next one${ride ? `. <span class="hop-free">Free: ${esc(ride)}.</span>` : ""}</li>`)(hopRide(route[i - 1].e, it.e, route[i - 1].t)) : ""}<li class="stop${it.fill ? " fill" : ""}"><span class="r-time">${fmtT(it.s)}</span><span><a class="r-title" href="#e-${esc(it.e.id)}" data-open="${esc(it.e.id)}">${esc(it.e.title)}</a><span class="r-where">${esc(it.e.venue)}${it.e.area ? ", " + esc(it.e.area) : ""}. ${how}${it.off ? " A change of pace." : ""}${it.w >= 30 ? ` Outdoors: ${it.w}% chance of rain.` : ""} ${esc(it.e.access)}.</span></span></li>`;
     }).join("");
     $("#route-ics").disabled = !route.length; $("#route-poster").disabled = !route.length;
   }

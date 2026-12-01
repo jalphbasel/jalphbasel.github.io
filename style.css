@@ -277,6 +277,21 @@ strong { font-weight: 500; }
 .map-grid { display: grid; grid-template-columns: calc(var(--axis) - var(--m)) 1fr; gap: 0 48px; align-items: start; }
 .map-hint { margin-top: 20px; color: var(--muted); max-width: 30ch; }
 .hood { margin-top: 32px; }
+.hood-rides { margin-top: 14px; }
+#mapsvg .rl { fill: none; stroke: var(--accent-text); stroke-width: 2.5; stroke-dasharray: 6 5; stroke-linecap: round; }
+#mapsvg .rlt { font: 600 10px var(--font); fill: var(--accent-text); letter-spacing: 0.02em; }
+.ride { margin-top: 12px; font-size: var(--step-small); color: var(--muted); }
+.ride strong { color: var(--ink); font-weight: 500; }
+.ride a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.hop-free { color: var(--accent-text); font-weight: 500; }
+.rides { padding: var(--section) var(--m); background: var(--surface); }
+.rides-lead { margin-top: 20px; max-width: 40ch; }
+.rides-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 48px; margin-top: 48px; }
+.rides-grid h3 { font-size: var(--step-lead); line-height: 1.2; letter-spacing: -0.02em; }
+.rides-grid p { margin-top: 10px; max-width: 42ch; }
+.rides-grid .textlink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; }
+.rides-note { margin-top: 40px; }
+@media (max-width: 860px) { .rides-grid { grid-template-columns: 1fr; gap: 28px; } }
 .hood h3 { font-size: var(--step-head); line-height: 0.95; letter-spacing: -0.045em; font-weight: 500; }
 .hood p { margin-top: 18px; font-size: var(--step-lead); line-height: 1.35; letter-spacing: -0.015em; max-width: 34ch; }
 .hood .small { font-size: var(--step-small); margin-top: 14px; }
