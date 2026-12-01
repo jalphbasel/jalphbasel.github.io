@@ -797,6 +797,28 @@ window.JB_EVENTS = [
   "directions": false
  },
  {
+  "id": "apple-music-moses",
+  "title": "Apple Music x Highsnobiety: music and memory, new work by Gabriel Moses",
+  "start": "2026-12-03T15:00",
+  "end": "2026-12-03T18:00",
+  "venue": "The Moore Miami",
+  "area": "Design District",
+  "host": "Apple Music / Highsnobiety",
+  "url": "https://ticketing.apple.com/am3kekemapamia",
+  "label": "Apple Music",
+  "access": "Apply, selected entrants plus one, 18+",
+  "price": "",
+  "chapter": "Art",
+  "why": "Gabriel Moses's earliest fashion references were old photographs of his grandmother, and music soundtracked his South London upbringing. Here he debuts a new piece inspired by the music that shaped him, in a show about how certain songs become part of a life. Apply now, it's first come, and arrive before the 5:30 last entry. Bring someone: every ticket comes with a guest.",
+  "local": false,
+  "vibe": [
+   "Immersive",
+   "Daytime"
+  ],
+  "top": true,
+  "directions": true
+ },
+ {
   "id": "purvis-young",
   "title": "The Griot's Brush: Purvis Young and the Art of Witness",
   "start": "2026-12-03T18:00",
