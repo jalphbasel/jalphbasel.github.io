@@ -132,6 +132,10 @@ strong { font-weight: 500; }
 .tog[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .near { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
 .f-count { color: var(--muted); font-size: var(--step-small); }
+/* When a day is picked, the list says so at its top, so a short list never reads as missing rooms. */
+.f-scope { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; padding-bottom: 20px; }
+.f-scope .textlink { display: inline-flex; align-items: center; min-height: 44px; }
+.f-scope + .day-h { padding-top: 0; }
 
 .day-h { font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.02em; padding: 44px 0 10px; }
 .day-h:first-child { padding-top: 0; }
@@ -165,7 +169,7 @@ strong { font-weight: 500; }
 .plan .tog[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .flow { width: 100%; height: auto; }
 .flow rect { transition: x 700ms var(--ease-out), y 700ms var(--ease-out), fill 400ms; }
-.flow-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 28px; }
+.flow-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 28px; }
 .flow-cols h3 { font-size: var(--step-body); font-weight: 500; letter-spacing: -0.02em; }
 .flow-cols p { max-width: 34ch; margin-top: 4px; }
 .route { margin: clamp(56px, 7vw, 96px) 0 0 calc(var(--axis) - var(--m)); max-width: 760px; }

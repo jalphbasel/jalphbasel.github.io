@@ -282,18 +282,20 @@
       && (!st.night || isNight(e)) && (!st.open || !restricted(e)) && (!st.saved || saved.has(e.id))
       && (!st.q || [e.title, e.venue, e.area, e.host, e.why, ROOMS[e.chapter]].join(" ").toLowerCase().includes(st.q)));
   }
+  // "Showing Tuesday only · Show all week": the day filter always says it's on, with one tap to clear it.
+  const scope = () => (st.day ? `<li class="f-scope">Showing ${weekday(st.day)} only <span aria-hidden="true">·</span> <button type="button" class="textlink" data-allweek="1">Show all week</button></li>` : "");
   function render() {
     sync();
     const list = filtered(), prog = $("#prog");
-    if (!list.length) { prog.innerHTML = `<li class="empty">Nothing fits. Loosen one thing.</li>`; $("#f-count").textContent = `0 of ${n} rooms`; return; }
+    if (!list.length) { prog.innerHTML = scope() + `<li class="empty">Nothing fits. Loosen one thing.</li>`; $("#f-count").textContent = `0 of ${n} rooms`; return; }
     if (from) {
       const withD = list.map((e) => ({ e, m: distOf(e) ?? 999 })).sort((a, b) => a.m - b.m);
-      prog.innerHTML = `<li class="day-h">Closest to ${esc(fromName)}</li>` + withD.map(({ e }) => rowHTML(e, { anchor: true })).join("");
+      prog.innerHTML = scope() + `<li class="day-h">Closest to ${esc(fromName)}</li>` + withD.map(({ e }) => rowHTML(e, { anchor: true })).join("");
     } else {
       const groups = new Map();
       for (const e of list) { const k = multi(e) ? "multi" : dayKey(e.start); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); }
       const order = [...groups.keys()].sort((a, b) => (a === "multi") - (b === "multi") || a.localeCompare(b));
-      prog.innerHTML = order.map((k) => `<li class="day-h">${k === "multi" ? "All week, open daily" : weekday(k) + ", " + fmtDay(k).replace(/^\w+, /, "")}</li>` + groups.get(k).map((e) => rowHTML(e, { anchor: true })).join("")).join("");
+      prog.innerHTML = scope() + order.map((k) => `<li class="day-h">${k === "multi" ? "All week, open daily" : weekday(k) + ", " + fmtDay(k).replace(/^\w+, /, "")}</li>` + groups.get(k).map((e) => rowHTML(e, { anchor: true })).join("")).join("");
     }
     $("#f-count").textContent = `${list.length} of ${n} rooms${from ? ", nearest first. Distances are rough." : ""}`;
   }
@@ -313,6 +315,7 @@
       openRow(document.getElementById("e-" + b.dataset.open), true); return;
     }
     if (b && b.hasAttribute("data-label")) { const pl = b.closest(".placard"), open = pl.classList.toggle("full"); b.setAttribute("aria-expanded", open); b.textContent = open ? "Fold the label" : "Read the label"; return; }
+    if (b && b.dataset.allweek) { st.day = ""; render(); $("#f-day [data-d='']").focus({ preventScroll: true }); return; }
     if (b && b.dataset.today) { Object.assign(st, { room: "", day: keyOf(now()), q: "", picks: false, free: false, l305: false, night: false, open: false, saved: false }); $("#q").value = ""; render(); return; }
     if (b) return;
     const li = ev.target.closest(".row");
@@ -373,14 +376,13 @@
     }
     return { pool, keep, route };
   }
-  function drawFlow(pool, keep, route) {
+  // Two halves, matching the two columns below: the day's rooms scattered (Gather), then the route (Your route).
+  function drawFlow(pool, route) {
     const svg = $("#flow"), per = 6, out = [];
     let seed = 11; const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const P = Math.min(pool.length * per, 168), K = Math.min(keep.length * per, 168), C = Math.min(route.length * per, 96);
-    for (let i = 0; i < P; i++) out.push(`<rect x="${(10 + r() * 360).toFixed(1)}" y="${(10 + r() * 236).toFixed(1)}" width="12" height="12" fill="${i % 3 ? "#9aa1ad" : "#6f7783"}"/>`);
-    const rows = 3, cols = Math.ceil(K / rows), step = Math.min(15, 330 / Math.max(cols, 1));
-    for (let i = 0; i < K; i++) out.push(`<rect x="${(430 + Math.floor(i / rows) * step).toFixed(1)}" y="${110 + (i % rows) * 15}" width="${Math.max(4, step - 3).toFixed(1)}" height="12" fill="var(--ink)"/>`);
-    for (let i = 0; i < C; i++) out.push(`<rect x="${840 + (i % 12) * 29}" y="${20 + Math.floor(i / 12) * 29}" width="16" height="16" fill="var(--accent)"/>`);
+    const P = Math.min(pool.length * per, 200), C = Math.min(route.length * per, 96);
+    for (let i = 0; i < P; i++) out.push(`<rect x="${(10 + r() * 520).toFixed(1)}" y="${(10 + r() * 236).toFixed(1)}" width="12" height="12" fill="${i % 3 ? "#9aa1ad" : "#6f7783"}"/>`);
+    for (let i = 0; i < C; i++) out.push(`<rect x="${616 + (i % 12) * 29}" y="${20 + Math.floor(i / 12) * 29}" width="16" height="16" fill="var(--accent)"/>`);
     svg.innerHTML = out.join("");
   }
   const ADJ = { Quiet: "quiet", Immersive: "immersive", Social: "social", Late: "late", Daytime: "sunlit" };
@@ -390,12 +392,11 @@
     $$("#p-day button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pd === ps.day));
     $("#p-inv").setAttribute("aria-pressed", ps.inv);
     $("#p-vibe-line").textContent = VIBES[ps.vibe];
-    const { pool, keep, route } = build();
+    const { pool, route } = build();
     lastRoute = route;
-    drawFlow(pool, keep, route);
+    drawFlow(pool, route);
     const adj = ADJ[ps.vibe];
     $("#p-gather").textContent = `${pool.length} ${pool.length === 1 ? "room is" : "rooms are"} open on ${weekday(ps.day)}.`;
-    $("#p-reduce").textContent = `${pool.length - keep.length} left out as invite-only, by approval or full; the rest weighed for a ${adj} day, clashes and travel time.`;
     $("#p-route-n").textContent = route.length ? `${numWord(route.length, true)} ${route.length === 1 ? "stop" : "stops"} for ${/^[aeiou]/.test(adj) ? "an" : "a"} ${adj} ${weekday(ps.day)}, in order, below.` : "Nothing fits. Loosen one thing: another mood, or include invite-only.";
     $("#route").innerHTML = route.map((it, i) => {
       const how = it.fill === "show" ? "Open all day; this is just a good slot." : it.fill === "drop" ? `Drop in, open until ${fmtT(endOf(it.e))}.` : it.e.end ? `Until ${fmtT(it.t)}.` : "No end time posted.";
