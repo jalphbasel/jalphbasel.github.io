@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not here. jalphbasel.</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
@@ -28,17 +28,17 @@ a.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 
 </head>
 <body>
 <div class="band" aria-hidden="true">
-  <video class="rise" style="--d:0ms" autoplay muted loop playsinline preload="metadata" poster="assets/google-timelapse-miami-florida-poster.jpg"><source src="assets/google-timelapse-miami-florida.webm" type="video/webm"></video>
-  <img class="rise" style="--d:70ms" src="assets/boulevard-hotel-south-beach-1950.jpg" alt="" width="1920" height="1440">
-  <img class="rise" style="--d:140ms" src="assets/miami-overtown-fl-lyric-theater01.jpg" alt="" width="1920" height="1440">
-  <img class="rise" style="--d:210ms" src="assets/sunset-bay.jpg" alt="" width="1200" height="903">
+  <video class="rise" style="--d:0ms" autoplay muted loop playsinline preload="metadata" poster="/assets/google-timelapse-miami-florida-poster.jpg"><source src="/assets/google-timelapse-miami-florida.webm" type="video/webm"></video>
+  <img class="rise" style="--d:70ms" src="/assets/boulevard-hotel-south-beach-1950.jpg" alt="" width="1920" height="1440">
+  <img class="rise" style="--d:140ms" src="/assets/miami-overtown-fl-lyric-theater01.jpg" alt="" width="1920" height="1440">
+  <img class="rise" style="--d:210ms" src="/assets/sunset-bay.jpg" alt="" width="1200" height="903">
 </div>
 <main>
   <h1 class="rise" style="--d:280ms">This room isn't on the list.</h1>
   <p class="rise" style="--d:350ms">Maybe it moved, maybe it was never here. The rest of the week is one tap away.</p>
   <a class="btn rise" style="--d:420ms" href="/">Back to the guide</a>
 </main>
-<script>if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });</script>
+<script>(function () { var m = matchMedia("(prefers-reduced-motion: reduce)"); function sync() { document.querySelectorAll("video").forEach(function (v) { if (m.matches) { v.removeAttribute("autoplay"); v.pause(); } else { v.setAttribute("autoplay", ""); v.play().catch(function () {}); } }); } if (m.matches) sync(); if (m.addEventListener) m.addEventListener("change", sync); })();</script>
 <p class="small-credit">Pictures: Miami timelapse by Google Earth (CC BY 3.0); Boulevard Hotel by Phillip Pessar (CC BY 2.0); Lyric Theater by Ebyabe and Biscayne Bay by Rodolfo L. Hernandez (CC BY-SA 3.0), via Wikimedia Commons.</p>
 <p class="mark rise" style="--d:490ms" aria-hidden="true">jalphbasel.</p>
 </body>

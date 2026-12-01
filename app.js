@@ -114,8 +114,10 @@
   $$("[data-count]").forEach((el) => { el.textContent = EV.filter((e) => e.chapter === el.dataset.count).length; });
 
   // ---------- reduced motion: the hero video holds still on its poster frame ----------
-  const holdVideo = () => $$("video[autoplay]").forEach((v) => { if (calm()) { v.pause(); v.removeAttribute("autoplay"); } });
-  holdVideo(); matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change", () => { if (calm()) holdVideo(); else $$("video").forEach((v) => v.play().catch(() => {})); });
+  // Applies on load and on every change of the setting, in either direction, as often as it flips.
+  const syncVideo = () => $$("video").forEach((v) => { if (calm()) { v.removeAttribute("autoplay"); v.pause(); } else { v.setAttribute("autoplay", ""); v.play().catch(() => {}); } });
+  if (calm()) syncVideo();
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change", syncVideo);
 
   // ---------- one row: a wall label that opens ----------
   const timeLabel = (e) => (multi(e) ? `Daily to ${fmtD(d(e.end)).replace(/^\w+, /, "")}` : fmtT(d(e.start)));
