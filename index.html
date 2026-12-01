@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>jalphbasel. Miami Art Week 2026</title>
+<meta name="description" content="Basel with intention, Basel with intrigue. Jalphy's guide to Miami Art Week, December 1 to 6, 2026: what's on now, his picks, six rooms, a map of the neighborhoods and a planner.">
+<meta property="og:title" content="jalphbasel.">
+<meta property="og:description" content="Basel with intention, Basel with intrigue. Miami Art Week, December 1 to 6, 2026.">
+<meta property="og:image" content="https://jalphbasel.github.io/assets/ocean-drive-in-the-miami-beach-art.jpg">
+<meta property="og:url" content="https://jalphbasel.github.io/">
+<link rel="canonical" href="https://jalphbasel.github.io/">
+<meta name="theme-color" content="#eef0f3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#programme">Skip to the programme</a>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="jalphbasel. home">jalphbasel.</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#now">Now</a>
+    <a href="#picks">Picks</a>
+    <a href="#map">Map</a>
+    <a href="#programme">Programme</a>
+  </nav>
+  <div class="bar-act">
+    <button type="button" class="sun" id="sun" aria-pressed="false">Sunlight</button>
+    <a class="btn btn-small" href="#plan">Plan my vibe</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="masthead">
+      <video class="mast-video" autoplay muted loop playsinline preload="metadata"
+        poster="assets/google-timelapse-miami-florida-poster.jpg" aria-hidden="true">
+        <source src="assets/google-timelapse-miami-florida.webm" type="video/webm">
+      </video>
+      <img class="mast-img" src="assets/boulevard-hotel-south-beach-1950.jpg" width="1920" height="1440" alt="A white Art Deco hotel on Ocean Drive with neon letters and a striped awning.">
+      <img class="mast-img" src="assets/miami-overtown-fl-lyric-theater01.jpg" width="1920" height="1440" alt="The arched white facade of the Lyric Theater in Overtown.">
+    </div>
+    <div class="hero-row">
+      <aside class="live" id="live" aria-live="polite">
+        <p class="live-head">Right now in Miami</p>
+        <p class="live-body" id="live-body">Turn on scripts to see what's on right now.</p>
+      </aside>
+      <div class="hero-copy">
+        <h1 id="h-hero" class="display hero-title mask"><span class="ln"><span>Basel with intention,</span></span> <span class="ln"><span>Basel with intrigue.</span></span></h1>
+        <p class="lead hero-lead">Miami Art Week, December 1 to 6. <span id="count">Seventy-one</span> rooms chosen on purpose, from the fair to the rooms Miami makes for itself.</p>
+        <div class="hero-act">
+          <a class="btn" href="#plan">Plan my vibe</a>
+          <a class="textlink" href="#picks">See my picks</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro" id="treatise" aria-labelledby="h-treatise">
+    <div class="intro-top">
+      <h2 id="h-treatise" class="head">A love letter to my city</h2>
+      <div class="intro-side">
+        <p class="intro-note">This guide is a love letter to Miami: to the rooms it builds for itself, the history under the paint, and the people who were here before the week arrived. Every room is one I'd send a friend to, written from the host's own page. Some are loud, some are barely lit, a few belong to friends.</p>
+        <p class="byline">By Jalphy. <a class="inl" href="https://www.linkedin.com/in/jonsaintl/" target="_blank" rel="noopener">Say hi on LinkedIn</a></p>
+      </div>
+    </div>
+    <ul class="theses">
+      <li><strong>Intention over noise.</strong> Loud isn't the enemy; aimless is. Each pick has a reason to be on your night, and the note tells you the reason.</li>
+      <li><strong>Intrigue first.</strong> A psychic hotline you can walk into. A fair in hotel rooms. A sound you sit inside. Follow what you can't quite explain yet.</li>
+      <li><strong>Miami was here first.</strong> Every room marked 305 is a Miami artist or space that works here all year. Start there, and the week makes more sense.</li>
+      <li><strong>Haiti is in the room.</strong> ZoeBasel holds the Haitian-led nights and Basquiat, whose father was Haitian. This week's heartbeat has a Kreyòl accent.</li>
+      <li><strong>Yes, there are a lot of parties on here.</strong> I'm a fun guy. Each one earns its place with a real lineup or a real room.</li>
+      <li><strong>Small rooms aren't status.</strong> Some picks are invite-only because small is where people can hear each other. Ask the host, not me.</li>
+    </ul>
+    <p class="facts-line" id="facts">Seventy-one rooms, each checked on the host's own page. Thirty-eight are 305, twenty-two are free, and seventeen are the ones I'd rearrange my week for.</p>
+  </section>
+
+  <section class="now" id="now" aria-labelledby="h-now">
+    <div class="now-top">
+      <h2 id="h-now" class="head">On right now</h2>
+      <div class="near-now">
+        <label for="near">Closest to</label>
+        <select id="near"><option value="">Anywhere in Miami</option></select>
+        <button type="button" class="tog" id="geo">Use my location</button>
+      </div>
+    </div>
+    <ol class="prog now-list" id="now-list"></ol>
+    <h3 class="sub-h">Next up</h3>
+    <ol class="prog now-list" id="next-list"></ol>
+  </section>
+
+
+  <section class="picks" id="picks" aria-labelledby="h-picks">
+    <div class="picks-grid">
+      <figure class="picks-fig">
+        <img src="assets/vibrant-art-deco-district-at-night.jpg" width="1024" height="681" alt="Ocean Drive at night, the Beacon Hotel and its neighbors lit in blue and pink neon." loading="lazy" decoding="async">
+      </figure>
+      <div class="picks-body">
+        <h2 id="h-picks" class="head">Jalphy's Picks</h2>
+        <p class="picks-note">The rooms I'd rearrange my week for. Each one holds something a photo of it can't: a sound, a story, a person you'll be glad you met.</p>
+        <ol class="placards" id="placards"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="rooms" id="rooms" aria-labelledby="h-rooms">
+    <h2 id="h-rooms" class="head">Six rooms, six reasons</h2>
+    <ul class="rooms-art">
+      <li><a class="ra ra-ink " href="#programme" data-room="Art" aria-label="ArtBasel: The fair, its talks, and the museum rooms worth a morning. See its rooms in the programme.">
+        <svg class="ra-art" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><rect width="1080" height="1080" fill="#eef0f3"/><g transform="translate(216 0) scale(0.8)"><defs><clipPath id="ra-ball"><circle cx="760" cy="320" r="380"/></clipPath></defs><g clip-path="url(#ra-ball)"><rect x="380.0" y="-60.0" width="43.8" height="43.8" fill="#0b0c0e"/><rect x="427.8" y="-60.0" width="43.8" height="43.8" fill="#2a2e35"/><rect x="475.5" y="-60.0" width="43.8" height="43.8" fill="#0b0c0e"/><rect x="523.2" y="-60.0" width="43.8" height="43.8" fill="#0b0c0e"/><rect x="571.0" y="-60.0" width="43.8" height="43.8" fill="#4f5662"/><rect x="618.8" y="-60.0" width="43.8" height="43.8" fill="#2a2e35"/><rect x="666.5" y="-60.0" width="43.8" height="43.8" fill="#2a2e35"/><rect x="714.2" y="-60.0" width="43.8" height="43.8" fill="#4f5662"/><rect x="762.0" y="-60.0" width="43.8" height="43.8" fill="#6f7783"/><rect x="809.8" y="-60.0" width="43.8" height="43.8" fill="#4f5662"/><rect x="857.5" y="-60.0" width="43.8" height="43.8" fill="#6f7783"/><rect x="905.2" y="-60.0" width="43.8" height="43.8" fill="#6f7783"/><rect x="953.0" y="-60.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1000.8" y="-60.0" width="43.8" height="43.8" fill="#6f7783"/><rect x="1048.5" y="-60.0" width="43.8" height="43.8" fill="#6f7783"/><rect x="1096.2" y="-60.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="380.0" y="-12.2" width="43.8" height="43.8" fill="#2a2e35"/><rect x="427.8" y="-12.2" width="43.8" height="43.8" fill="#0b0c0e"/><rect x="475.5" y="-12.2" width="43.8" height="43.8" fill="#2a2e35"/><rect x="523.2" y="-12.2" width="43.8" height="43.8" fill="#2a2e35"/><rect x="571.0" y="-12.2" width="43.8" height="43.8" fill="#4f5662"/><rect x="618.8" y="-12.2" width="43.8" height="43.8" fill="#4f5662"/><rect x="666.5" y="-12.2" width="43.8" height="43.8" fill="#2a2e35"/><rect x="714.2" y="-12.2" width="43.8" height="43.8" fill="#4f5662"/><rect x="762.0" y="-12.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="809.8" y="-12.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="857.5" y="-12.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="905.2" y="-12.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="953.0" y="-12.2" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1000.8" y="-12.2" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1048.5" y="-12.2" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1096.2" y="-12.2" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="380.0" y="35.5" width="43.8" height="43.8" fill="#2a2e35"/><rect x="427.8" y="35.5" width="43.8" height="43.8" fill="#0b0c0e"/><rect x="475.5" y="35.5" width="43.8" height="43.8" fill="#0b0c0e"/><rect x="523.2" y="35.5" width="43.8" height="43.8" fill="#2a2e35"/><rect x="571.0" y="35.5" width="43.8" height="43.8" fill="#2a2e35"/><rect x="618.8" y="35.5" width="43.8" height="43.8" fill="#2a2e35"/><rect x="666.5" y="35.5" width="43.8" height="43.8" fill="#6f7783"/><rect x="714.2" y="35.5" width="43.8" height="43.8" fill="#4f5662"/><rect x="762.0" y="35.5" width="43.8" height="43.8" fill="#6f7783"/><rect x="809.8" y="35.5" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="857.5" y="35.5" width="43.8" height="43.8" fill="#4f5662"/><rect x="905.2" y="35.5" width="43.8" height="43.8" fill="#6f7783"/><rect x="953.0" y="35.5" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1000.8" y="35.5" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1048.5" y="35.5" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1096.2" y="35.5" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="380.0" y="83.2" width="43.8" height="43.8" fill="#4f5662"/><rect x="427.8" y="83.2" width="43.8" height="43.8" fill="#0b0c0e"/><rect x="475.5" y="83.2" width="43.8" height="43.8" fill="#2a2e35"/><rect x="523.2" y="83.2" width="43.8" height="43.8" fill="#2a2e35"/><rect x="571.0" y="83.2" width="43.8" height="43.8" fill="#4f5662"/><rect x="618.8" y="83.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="666.5" y="83.2" width="43.8" height="43.8" fill="#4f5662"/><rect x="714.2" y="83.2" width="43.8" height="43.8" fill="#4f5662"/><rect x="762.0" y="83.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="809.8" y="83.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="857.5" y="83.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="905.2" y="83.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="953.0" y="83.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="1000.8" y="83.2" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1048.5" y="83.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="1096.2" y="83.2" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="380.0" y="131.0" width="43.8" height="43.8" fill="#4f5662"/><rect x="427.8" y="131.0" width="43.8" height="43.8" fill="#2a2e35"/><rect x="475.5" y="131.0" width="43.8" height="43.8" fill="#4f5662"/><rect x="523.2" y="131.0" width="43.8" height="43.8" fill="#4f5662"/><rect x="571.0" y="131.0" width="43.8" height="43.8" fill="#4f5662"/><rect x="618.8" y="131.0" width="43.8" height="43.8" fill="#1f2de6"/><rect x="666.5" y="131.0" width="43.8" height="43.8" fill="#6f7783"/><rect x="714.2" y="131.0" width="43.8" height="43.8" fill="#6f7783"/><rect x="762.0" y="131.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="809.8" y="131.0" width="43.8" height="43.8" fill="#6f7783"/><rect x="857.5" y="131.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="905.2" y="131.0" width="43.8" height="43.8" fill="#6f7783"/><rect x="953.0" y="131.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1000.8" y="131.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1048.5" y="131.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1096.2" y="131.0" width="43.8" height="43.8" fill="#c9ced6"/><rect x="380.0" y="178.8" width="43.8" height="43.8" fill="#4f5662"/><rect x="427.8" y="178.8" width="43.8" height="43.8" fill="#4f5662"/><rect x="475.5" y="178.8" width="43.8" height="43.8" fill="#2a2e35"/><rect x="523.2" y="178.8" width="43.8" height="43.8" fill="#6f7783"/><rect x="571.0" y="178.8" width="43.8" height="43.8" fill="#2a2e35"/><rect x="618.8" y="178.8" width="43.8" height="43.8" fill="#4f5662"/><rect x="666.5" y="178.8" width="43.8" height="43.8" fill="#1f2de6"/><rect x="714.2" y="178.8" width="43.8" height="43.8" fill="#4f5662"/><rect x="762.0" y="178.8" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="809.8" y="178.8" width="43.8" height="43.8" fill="#6f7783"/><rect x="857.5" y="178.8" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="905.2" y="178.8" width="43.8" height="43.8" fill="#6f7783"/><rect x="953.0" y="178.8" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1000.8" y="178.8" width="43.8" height="43.8" fill="#c9ced6"/><rect x="1048.5" y="178.8" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1096.2" y="178.8" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="380.0" y="226.5" width="43.8" height="43.8" fill="#4f5662"/><rect x="427.8" y="226.5" width="43.8" height="43.8" fill="#6f7783"/><rect x="475.5" y="226.5" width="43.8" height="43.8" fill="#6f7783"/><rect x="523.2" y="226.5" width="43.8" height="43.8" fill="#6f7783"/><rect x="571.0" y="226.5" width="43.8" height="43.8" fill="#6f7783"/><rect x="618.8" y="226.5" width="43.8" height="43.8" fill="#4f5662"/><rect x="666.5" y="226.5" width="43.8" height="43.8" fill="#4f5662"/><rect x="714.2" y="226.5" width="43.8" height="43.8" fill="#6f7783"/><rect x="762.0" y="226.5" width="43.8" height="43.8" fill="#6f7783"/><rect x="809.8" y="226.5" width="43.8" height="43.8" fill="#6f7783"/><rect x="857.5" y="226.5" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="905.2" y="226.5" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="953.0" y="226.5" width="43.8" height="43.8" fill="#c9ced6"/><rect x="1000.8" y="226.5" width="43.8" height="43.8" fill="#c9ced6"/><rect x="1048.5" y="226.5" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1096.2" y="226.5" width="43.8" height="43.8" fill="#c9ced6"/><rect x="380.0" y="274.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="427.8" y="274.2" width="43.8" height="43.8" fill="#4f5662"/><rect x="475.5" y="274.2" width="43.8" height="43.8" fill="#4f5662"/><rect x="523.2" y="274.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="571.0" y="274.2" width="43.8" height="43.8" fill="#4f5662"/><rect x="618.8" y="274.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="666.5" y="274.2" width="43.8" height="43.8" fill="#4f5662"/><rect x="714.2" y="274.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="762.0" y="274.2" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="809.8" y="274.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="857.5" y="274.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="905.2" y="274.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="953.0" y="274.2" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1000.8" y="274.2" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1048.5" y="274.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="1096.2" y="274.2" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="380.0" y="322.0" width="43.8" height="43.8" fill="#4f5662"/><rect x="427.8" y="322.0" width="43.8" height="43.8" fill="#4f5662"/><rect x="475.5" y="322.0" width="43.8" height="43.8" fill="#4f5662"/><rect x="523.2" y="322.0" width="43.8" height="43.8" fill="#6f7783"/><rect x="571.0" y="322.0" width="43.8" height="43.8" fill="#4f5662"/><rect x="618.8" y="322.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="666.5" y="322.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="714.2" y="322.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="762.0" y="322.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="809.8" y="322.0" width="43.8" height="43.8" fill="#6f7783"/><rect x="857.5" y="322.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="905.2" y="322.0" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="953.0" y="322.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="1000.8" y="322.0" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1048.5" y="322.0" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1096.2" y="322.0" width="43.8" height="43.8" fill="#c9ced6"/><rect x="380.0" y="369.8" width="43.8" height="43.8" fill="#6f7783"/><rect x="427.8" y="369.8" width="43.8" height="43.8" fill="#6f7783"/><rect x="475.5" y="369.8" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="523.2" y="369.8" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="571.0" y="369.8" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="618.8" y="369.8" width="43.8" height="43.8" fill="#6f7783"/><rect x="666.5" y="369.8" width="43.8" height="43.8" fill="#6f7783"/><rect x="714.2" y="369.8" width="43.8" height="43.8" fill="#c9ced6"/><rect x="762.0" y="369.8" width="43.8" height="43.8" fill="#c9ced6"/><rect x="809.8" y="369.8" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="857.5" y="369.8" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="905.2" y="369.8" width="43.8" height="43.8" fill="#1f2de6"/><rect x="953.0" y="369.8" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1000.8" y="369.8" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1048.5" y="369.8" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1096.2" y="369.8" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="380.0" y="417.5" width="43.8" height="43.8" fill="#6f7783"/><rect x="427.8" y="417.5" width="43.8" height="43.8" fill="#4f5662"/><rect x="475.5" y="417.5" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="523.2" y="417.5" width="43.8" height="43.8" fill="#6f7783"/><rect x="571.0" y="417.5" width="43.8" height="43.8" fill="#6f7783"/><rect x="618.8" y="417.5" width="43.8" height="43.8" fill="#6f7783"/><rect x="666.5" y="417.5" width="43.8" height="43.8" fill="#c9ced6"/><rect x="714.2" y="417.5" width="43.8" height="43.8" fill="#c9ced6"/><rect x="762.0" y="417.5" width="43.8" height="43.8" fill="#c9ced6"/><rect x="809.8" y="417.5" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="857.5" y="417.5" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="905.2" y="417.5" width="43.8" height="43.8" fill="#c9ced6"/><rect x="953.0" y="417.5" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1000.8" y="417.5" width="43.8" height="43.8" fill="#c9ced6"/><rect x="1048.5" y="417.5" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1096.2" y="417.5" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="380.0" y="465.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="427.8" y="465.2" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="475.5" y="465.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="523.2" y="465.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="571.0" y="465.2" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="618.8" y="465.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="666.5" y="465.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="714.2" y="465.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="762.0" y="465.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="809.8" y="465.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="857.5" y="465.2" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="905.2" y="465.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="953.0" y="465.2" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1000.8" y="465.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="1048.5" y="465.2" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1096.2" y="465.2" width="43.8" height="43.8" fill="#e2e5ea"/><rect x="380.0" y="513.0" width="43.8" height="43.8" fill="#4f5662"/><rect x="427.8" y="513.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="475.5" y="513.0" width="43.8" height="43.8" fill="#6f7783"/><rect x="523.2" y="513.0" width="43.8" height="43.8" fill="#6f7783"/><rect x="571.0" y="513.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="618.8" y="513.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="666.5" y="513.0" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="714.2" y="513.0" width="43.8" height="43.8" fill="#c9ced6"/><rect x="762.0" y="513.0" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="809.8" y="513.0" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="857.5" y="513.0" width="43.8" height="43.8" fill="#e2e5ea"/><rect x="905.2" y="513.0" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="953.0" y="513.0" width="43.8" height="43.8" fill="#e2e5ea"/><rect x="1000.8" y="513.0" width="43.8" height="43.8" fill="#c9ced6"/><rect x="1048.5" y="513.0" width="43.8" height="43.8" fill="#e2e5ea"/><rect x="1096.2" y="513.0" width="43.8" height="43.8" fill="#e2e5ea"/><rect x="380.0" y="560.8" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="427.8" y="560.8" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="475.5" y="560.8" width="43.8" height="43.8" fill="#6f7783"/><rect x="523.2" y="560.8" width="43.8" height="43.8" fill="#6f7783"/><rect x="571.0" y="560.8" width="43.8" height="43.8" fill="#6f7783"/><rect x="618.8" y="560.8" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="666.5" y="560.8" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="714.2" y="560.8" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="762.0" y="560.8" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="809.8" y="560.8" width="43.8" height="43.8" fill="#e2e5ea"/><rect x="857.5" y="560.8" width="43.8" height="43.8" fill="#c9ced6"/><rect x="905.2" y="560.8" width="43.8" height="43.8" fill="#c9ced6"/><rect x="953.0" y="560.8" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1000.8" y="560.8" width="43.8" height="43.8" fill="#e2e5ea"/><rect x="1048.5" y="560.8" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1096.2" y="560.8" width="43.8" height="43.8" fill="#e2e5ea"/><rect x="380.0" y="608.5" width="43.8" height="43.8" fill="#c9ced6"/><rect x="427.8" y="608.5" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="475.5" y="608.5" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="523.2" y="608.5" width="43.8" height="43.8" fill="#c9ced6"/><rect x="571.0" y="608.5" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="618.8" y="608.5" width="43.8" height="43.8" fill="#c9ced6"/><rect x="666.5" y="608.5" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="714.2" y="608.5" width="43.8" height="43.8" fill="#c9ced6"/><rect x="762.0" y="608.5" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="809.8" y="608.5" width="43.8" height="43.8" fill="#e2e5ea"/><rect x="857.5" y="608.5" width="43.8" height="43.8" fill="#c9ced6"/><rect x="905.2" y="608.5" width="43.8" height="43.8" fill="#e2e5ea"/><rect x="953.0" y="608.5" width="43.8" height="43.8" fill="#e2e5ea"/><rect x="1000.8" y="608.5" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1048.5" y="608.5" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1096.2" y="608.5" width="43.8" height="43.8" fill="#e2e5ea"/><rect x="380.0" y="656.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="427.8" y="656.2" width="43.8" height="43.8" fill="#6f7783"/><rect x="475.5" y="656.2" width="43.8" height="43.8" fill="#9aa1ad"/><rect x="523.2" y="656.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="571.0" y="656.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="618.8" y="656.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="666.5" y="656.2" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="714.2" y="656.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="762.0" y="656.2" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="809.8" y="656.2" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="857.5" y="656.2" width="43.8" height="43.8" fill="#c9ced6"/><rect x="905.2" y="656.2" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="953.0" y="656.2" width="43.8" height="43.8" fill="#e2e5ea"/><rect x="1000.8" y="656.2" width="43.8" height="43.8" fill="#d5d9e0"/><rect x="1048.5" y="656.2" width="43.8" height="43.8" fill="#e2e5ea"/><rect x="1096.2" y="656.2" width="43.8" height="43.8" fill="#e2e5ea"/></g></g></svg>
+        <span class="ra-text"><span class="ra-name">ArtBasel</span><span class="ra-line">The fair, its talks, and the museum rooms worth a morning. <b><span data-count="Art"></span> rooms</b></span></span>
+      </a></li>
+      <li><a class="ra ra-ink " href="#programme" data-room="Crib" aria-label="CribBasel: Miami making things for Miami. The people here all year. See its rooms in the programme.">
+        <svg class="ra-art" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><rect width="1080" height="1080" fill="#e2e5ea"/><g transform="translate(216 0) scale(0.8)"><path d="M470 730V350A260 260 0 0 1 990 350V730Z" fill="#0b0c0e"/><path d="M560 730V430A170 170 0 0 1 900 430V730Z" fill="#e2e5ea"/><rect x="594.0" y="410" width="81.3" height="120" fill="#9aa1ad"/><rect x="689.3" y="410" width="81.3" height="120" fill="#1f2de6"/><rect x="784.7" y="410" width="81.3" height="120" fill="#9aa1ad"/><rect x="594.0" y="544" width="81.3" height="120" fill="#9aa1ad"/><rect x="689.3" y="544" width="81.3" height="120" fill="#9aa1ad"/><rect x="784.7" y="544" width="81.3" height="120" fill="#9aa1ad"/><rect x="430" y="730" width="600" height="22" fill="#0b0c0e"/></g></svg>
+        <span class="ra-text"><span class="ra-name">CribBasel</span><span class="ra-line">Miami making things for Miami. The people here all year. <b><span data-count="Crib"></span> rooms</b></span></span>
+      </a></li>
+      <li><a class="ra ra-light ra-zoe" href="#programme" data-room="Zoe" aria-label="ZoeBasel 🇭🇹: Haitian-led rooms, and Basquiat. The heirs of the first free Black republic, at home in Miami. See its rooms in the programme.">
+        <svg class="ra-art" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><rect width="1080" height="1080" fill="#d21034"/><rect width="1080" height="540" fill="#00209f"/><rect x="600" y="330" width="400" height="420" fill="#ffffff"/><text x="800" y="520" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="76" letter-spacing="-3.4" fill="#0b0c0e">Ti</text><text x="800" y="592" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-weight="500" font-size="76" letter-spacing="-3.4" fill="#0b0c0e">Ayiti</text></svg>
+        <span class="ra-text"><span class="ra-name">ZoeBasel</span><span class="ra-line">Haitian-led rooms, and Basquiat. The heirs of the first free Black republic, at home in Miami. <b><span data-count="Zoe"></span> rooms</b></span></span>
+      </a></li>
+      <li><a class="ra ra-light " href="#programme" data-room="Sound" aria-label="SoundBasel: Nights where the music is the point, and one room where you sit inside the sound. See its rooms in the programme.">
+        <svg class="ra-art" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><rect width="1080" height="1080" fill="#0b0c0e"/><g transform="translate(216 0) scale(0.8)"><circle cx="780" cy="300" r="103.0" fill="none" stroke="#4f5662" stroke-width="4"/><circle cx="780" cy="300" r="162.0" fill="none" stroke="#2a2e35" stroke-width="4"/><circle cx="780" cy="300" r="218.0" fill="none" stroke="#1f2de6" stroke-width="10"/><circle cx="780" cy="300" r="280.0" fill="none" stroke="#2a2e35" stroke-width="4"/><circle cx="780" cy="300" r="339.0" fill="none" stroke="#4f5662" stroke-width="4"/><circle cx="780" cy="300" r="395.0" fill="none" stroke="#2a2e35" stroke-width="10"/><circle cx="780" cy="300" r="457.0" fill="none" stroke="#4f5662" stroke-width="4"/><circle cx="780" cy="300" r="516.0" fill="none" stroke="#2a2e35" stroke-width="4"/><circle cx="780" cy="300" r="572.0" fill="none" stroke="#4f5662" stroke-width="10"/><circle cx="780" cy="300" r="46" fill="#1f2de6"/></g></svg>
+        <span class="ra-text"><span class="ra-name">SoundBasel</span><span class="ra-line">Nights where the music is the point, and one room where you sit inside the sound. <b><span data-count="Sound"></span> rooms</b></span></span>
+      </a></li>
+      <li><a class="ra ra-ink " href="#programme" data-room="Founder" aria-label="FounderBasel: Builders and backers, in rooms small enough to talk. See its rooms in the programme.">
+        <svg class="ra-art" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><rect width="1080" height="1080" fill="#eef0f3"/><g transform="translate(216 0) scale(0.8)"><rect x="430.0" y="570" width="104.8" height="120" fill="#c9ced6"/><rect x="548.8" y="470" width="104.8" height="220" fill="#9aa1ad"/><rect x="667.6" y="360" width="104.8" height="330" fill="#6f7783"/><rect x="786.4" y="240" width="104.8" height="450" fill="#0b0c0e"/><rect x="905.2" y="90" width="104.8" height="600" fill="#1f2de6"/><rect x="430" y="704" width="580" height="14" fill="#0b0c0e"/></g></svg>
+        <span class="ra-text"><span class="ra-name">FounderBasel</span><span class="ra-line">Builders and backers, in rooms small enough to talk. <b><span data-count="Founder"></span> rooms</b></span></span>
+      </a></li>
+      <li><a class="ra ra-light " href="#programme" data-room="Brand" aria-label="BrandBasel: Brands doing culture. Watch how they show up, and what they leave behind. See its rooms in the programme.">
+        <svg class="ra-art" viewBox="0 0 1080 1080" aria-hidden="true" focusable="false"><rect width="1080" height="1080" fill="#1f2de6"/><g transform="translate(216 0) scale(0.8)"><g transform="rotate(-9 740 120)"><rect x="736" y="0" width="8" height="190" fill="#0b0c0e"/><path d="M520 210L740 120L960 210Z" fill="#ffffff"/><rect x="520" y="210" width="440" height="470" fill="#ffffff"/><circle cx="740" cy="210" r="30" fill="#1f2de6"/><rect x="576" y="350" width="328" height="24" fill="#0b0c0e"/><rect x="576" y="392" width="230" height="24" fill="#c9ced6"/><rect x="576" y="434" width="148" height="24" fill="#c9ced6"/></g></g></svg>
+        <span class="ra-text"><span class="ra-name">BrandBasel</span><span class="ra-line">Brands doing culture. Watch how they show up, and what they leave behind. <b><span data-count="Brand"></span> rooms</b></span></span>
+      </a></li>
+    </ul>
+    <div class="mosaic" aria-hidden="true">
+      <img src="assets/ocean-drive-in-the-miami-beach-art.jpg" width="1920" height="1280" alt="" loading="lazy" decoding="async">
+      <span class="tile t1"></span>
+      <img src="assets/sunset-bay.jpg" width="1200" height="903" alt="" loading="lazy" decoding="async">
+      <img src="assets/hotel-miami-postcard-18773544691.jpg" width="1920" height="1206" alt="" loading="lazy" decoding="async">
+      <img src="assets/april-7-2015-wynwood-miami-07.jpg" width="1920" height="1440" alt="" loading="lazy" decoding="async">
+      <img src="assets/vintage-aerial-view-downtown-miami-postcard-26359258101.jpg" width="1920" height="1272" alt="" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <section class="map" id="map" aria-labelledby="h-map">
+    <div class="map-grid">
+      <div class="map-text">
+        <h2 id="h-map" class="head">Where the week happens</h2>
+        <p class="map-hint" id="map-hint">Tap a neighborhood. Six of them come with a little history.</p>
+        <div class="hood" id="hood" aria-live="polite"></div>
+      </div>
+      <div class="map-art">
+        <svg id="mapsvg" viewBox="0 0 360 640" role="group" aria-label="Map of Miami neighborhoods, with the number of rooms in each"></svg>
+      </div>
+    </div>
+    <ol class="prog hood-list" id="hood-list"></ol>
+  </section>
+
+  <section class="programme" id="programme" aria-labelledby="h-prog">
+    <h2 id="h-prog" class="head prog-head">Every room, in the order it opens</h2>
+    <div class="prog-grid">
+      <form class="filters" id="filters" role="search" aria-label="Filter the programme" onsubmit="return false">
+        <label class="f-search"><span>Search</span><input type="search" id="q" placeholder="Turrell, Overtown, amapiano" autocomplete="off"></label>
+        <fieldset><legend>Room</legend><div class="seg" id="f-room"></div></fieldset>
+        <details class="more-f" id="more-f" open><summary>More filters</summary>
+        <fieldset><legend>Day</legend><div class="seg" id="f-day"></div></fieldset>
+        <fieldset><legend>Narrow it</legend>
+          <div class="seg">
+            <button type="button" class="tog" id="f-picks" aria-pressed="false">Jalphy's Picks</button>
+            <button type="button" class="tog" id="f-free" aria-pressed="false">Free</button>
+            <button type="button" class="tog" id="f-305" aria-pressed="false">305</button>
+            <button type="button" class="tog" id="f-night" aria-pressed="false">After dark</button>
+            <button type="button" class="tog" id="f-open" aria-pressed="false">No invite needed</button>
+            <button type="button" class="tog" id="f-saved" aria-pressed="false">My week <span id="saved-n"></span></button>
+          </div>
+        </fieldset>
+        </details>
+        <p class="f-count" id="f-count" aria-live="polite"></p>
+      </form>
+      <div class="table-wrap">
+        <ol class="prog" id="prog"></ol>
+        <noscript><p>Turn on scripts to see and filter the programme.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="plan" id="plan" aria-labelledby="h-plan">
+    <div class="plan-top">
+      <h2 id="h-plan" class="head">Plan my vibe</h2>
+      <p>Pick a mood and a day. I'll draw a route with no clashes and about 30 minutes between stops, because Art Week roads are slow. Don't love it? Re-roll.</p>
+    </div>
+    <div class="plan-ctrl">
+      <div class="seg" id="p-vibe" aria-label="Mood"></div>
+      <div class="seg" id="p-day" aria-label="Day"></div>
+      <div class="seg">
+        <button type="button" class="tog" id="p-inv" aria-pressed="false">Include invite-only and by-approval</button>
+        <button type="button" class="tog" id="p-roll">Re-roll</button>
+      </div>
+    </div>
+    <p class="vibe-line" id="p-vibe-line"></p>
+    <svg class="flow" id="flow" viewBox="0 0 1200 260" role="img" aria-label="The day's rooms, gathered into one route."></svg>
+    <div class="flow-cols">
+      <div><h3>Gather</h3><p id="p-gather">Every room open that day.</p></div>
+      <div><h3>Reduce</h3><p id="p-reduce">Clashes, invite-only and by-approval rooms drop out.</p></div>
+      <div><h3>Your route</h3><p id="p-route-n">What's left, in order.</p></div>
+    </div>
+    <ol class="route" id="route"></ol>
+    <div class="route-act">
+      <button type="button" class="btn" id="route-poster">Make it a poster</button>
+      <button type="button" class="textlink" id="route-ics">Add to my calendar</button>
+      <button type="button" class="textlink" id="route-share">Copy a link to this plan</button>
+    </div>
+  </section>
+
+  <dialog class="sheet" id="poster" aria-labelledby="poster-h">
+    <h2 id="poster-h" class="lead-h">Your night, as a poster</h2>
+    <p class="sheet-sub">Post it, send it, keep it. It points back to the guide.</p>
+    <div class="previews">
+      <figure><img id="pv-story" alt="Story-size poster of your route"><figcaption>Story</figcaption></figure>
+      <figure><img id="pv-square" alt="Square poster of your route"><figcaption>Square</figcaption></figure>
+    </div>
+    <div class="route-act sheet-act">
+      <button type="button" class="btn" id="pv-share">Share</button>
+      <button type="button" class="textlink" id="pv-save-story">Save story</button>
+      <button type="button" class="textlink" id="pv-save-square">Save square</button>
+      <button type="button" class="textlink" id="pv-close">Close</button>
+    </div>
+  </dialog>
+
+  <section class="before" id="before" aria-labelledby="h-before">
+    <div class="before-head">
+      <h2 id="h-before" class="lead-h">Miami was here first</h2>
+      <p class="small">Drag sideways</p>
+    </div>
+    <div class="drag" tabindex="0" aria-label="Pictures of Miami, scroll sideways">
+      <figure class="m-tall"><img src="assets/miami-overtown-fl-lyric-theater01.jpg" width="1920" height="1440" alt="The Lyric Theater in Overtown, finished in 1913." loading="lazy" decoding="async"></figure>
+      <figure class="m-pair">
+        <img src="assets/hotel-miami-postcard-18773544691.jpg" width="1920" height="1206" alt="An early postcard of the Hotel Miami opposite the railway depot." loading="lazy" decoding="async">
+        <img src="assets/boulevard-hotel-south-beach-1950.jpg" width="1920" height="1440" alt="The Boulevard Hotel on Ocean Drive." loading="lazy" decoding="async">
+      </figure>
+      <figure class="m-wide"><img src="assets/vintage-aerial-view-downtown-miami-postcard-26359258101.jpg" width="1920" height="1272" alt="A vintage aerial postcard of downtown Miami and the bay." loading="lazy" decoding="async"></figure>
+      <figure class="m-pair">
+        <img src="assets/ocean-drive-in-the-miami-beach-art.jpg" width="1920" height="1280" alt="Ocean Drive in the Art Deco Historic District." loading="lazy" decoding="async">
+        <img src="assets/april-7-2015-wynwood-miami-07.jpg" width="1920" height="1440" alt="The entrance to a Wynwood mural park." loading="lazy" decoding="async">
+      </figure>
+      <figure class="m-tall"><img src="assets/sunset-bay.jpg" width="1200" height="903" alt="Sunset over Biscayne Bay." loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="days-info">
+      <p><strong>Art Basel, invitation days.</strong> Wed Dec 2 from 4pm, and Thu Dec 3.</p>
+      <p><strong>Art Basel, public days.</strong> Fri Dec 4 to Sun Dec 6, 11am to 6pm, Miami Beach Convention Center.</p>
+      <p><strong>Getting around.</strong> The causeways jam all week. Group your day by side of the bay, Beach or mainland.</p>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="h-close">
+    <div class="strip" aria-hidden="true">
+      <img src="assets/sunset-bay.jpg" width="1200" height="903" alt="" loading="lazy" decoding="async">
+      <img src="assets/ocean-drive-in-the-miami-beach-art.jpg" width="1920" height="1280" alt="" loading="lazy" decoding="async">
+      <img src="assets/miami-overtown-fl-lyric-theater01.jpg" width="1920" height="1440" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="field">
+      <h2 id="h-close" class="vh">The closing night</h2>
+      <p class="close-line">Sunday, December 6, 4pm to 11:30pm, on the water at Hibiscus Island: Beyond Visible, the closing night I'm producing with Código 22. Bibiana Domit paints the sunset live. <a href="https://luma.com/eievef9v" target="_blank" rel="noopener">Request an invite on Luma</a>.</p>
+      <p class="close-small">By approval. The address comes with your invite, never on this page.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <p>Independent and personal. Not affiliated with Art Basel or any organizer listed.<br>Times are US Eastern. Check each host's page before you go; details change all week.</p>
+    <a class="textlink" href="#top">Back to the top</a>
+  </div>
+  <p class="foot-mark">jalphbasel.</p>
+  <div class="foot-meta">
+    <p>Updated <time datetime="2026-12-01">Dec 1, 2026</time>. No tracking; the rooms you save stay on your phone.</p>
+    <p class="credits">Pictures: Lyric Theater by Ebyabe, CC BY-SA 3.0; Ocean Drive by Robbschultz69, CC BY-SA 4.0; Biscayne Bay sunset by Rodolfo L. Hernandez, CC BY-SA 3.0; Hotel Miami, downtown aerial and Boulevard Hotel by Phillip Pessar, CC BY 2.0; Wynwood by osseous, CC BY 2.0; Ocean Drive at night by wyntuition, CC BY-SA 2.0; Miami timelapse by Google Earth, CC BY 3.0. Via Wikimedia Commons and Flickr. Neighborhood history from Wikipedia and the hosts' pages.</p>
+    <p>Made by <a href="https://www.linkedin.com/in/jonsaintl/" target="_blank" rel="noopener">Jalphy</a> in Miami. Basel with intention, Basel with intrigue.</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Jump to">
+  <a href="#now">Now</a>
+  <a href="#picks">Picks</a>
+  <a href="#map">Map</a>
+  <a href="#plan">Plan</a>
+  <a href="#programme">All</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
