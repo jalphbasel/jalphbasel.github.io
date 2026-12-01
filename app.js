@@ -70,8 +70,11 @@
   // ---------- saved, toast, sunlight ----------
   const KEY = "jb-saved-v1";
   let saved = new Set();
-  try { saved = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (_) {}
-  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify([...saved])); } catch (_) {} $("#saved-n").textContent = saved.size ? `(${saved.size})` : ""; };
+  // Storage is the source of truth, so two open tabs never overwrite each other's saves.
+  const readSaved = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch (_) { return new Set(saved); } };
+  saved = readSaved();
+  const paintSaved = () => { $("#saved-n").textContent = saved.size ? `(${saved.size})` : ""; $$("[data-save]").forEach((x) => (x.textContent = saved.has(x.dataset.save) ? "Remove from my week" : "Save to my week")); };
+  const toggleSaved = (id) => { saved = readSaved(); saved.has(id) ? saved.delete(id) : saved.add(id); try { localStorage.setItem(KEY, JSON.stringify([...saved])); } catch (_) {} paintSaved(); };
   const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fade = (el) => el && el.animate && !calm() && el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 170, easing: "ease-out" });
   const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2200); };
@@ -110,7 +113,9 @@
   const WEEK_END = new Date(Math.max(...EV.map((e) => lastEnd(e).getTime())));
   $("#count").textContent = numWord(n, true);
   $("#facts").textContent = `${numWord(n, true)} rooms, each checked on the host's own page. ${numWord(EV.filter((e) => e.local).length, true)} are 305, ${numWord(EV.filter(isFree).length)} are free, and ${numWord(EV.filter((e) => e.top).length)} are the ones I'd rearrange my week for.`;
-  if (innerWidth < 861) $("#more-f").removeAttribute("open");
+  const wide = matchMedia("(min-width: 861px)");
+  if (!wide.matches) $("#more-f").removeAttribute("open");
+  wide.addEventListener?.("change", () => { if (wide.matches) $("#more-f").setAttribute("open", ""); });
   $$("[data-count]").forEach((el) => { el.textContent = EV.filter((e) => e.chapter === el.dataset.count).length; });
 
   // ---------- reduced motion: the hero video holds still on its poster frame ----------
@@ -156,7 +161,28 @@
     return { t, k, on, up, win };
   }
   const rel = (s, t) => { const m = Math.round((s - t) / 60e3); return m < 60 ? `in ${m} min` : m < 18 * 60 ? `in ${Math.round(m / 60)} h` : fmtD(s); };
+  // Remember what the reader has open or focused in the live lists, so the minute refresh doesn't take it away.
+  const LIVE = "#live-body, #now-list, #next-list";
+  function liveState() {
+    const open = $$(".row.open").filter((r) => r.closest(LIVE)).map((r) => [r.closest(LIVE).id, r.dataset.id]);
+    const a = document.activeElement; let focus = null;
+    if (a && a.closest && a.closest(LIVE)) {
+      const row = a.closest(".row"), attr = ["save", "ics", "share", "open"].find((k) => a.dataset && a.dataset[k] !== undefined);
+      focus = { list: a.closest(LIVE).id, id: row ? row.dataset.id : a.dataset.open, isRow: a === row, attr, text: a.textContent };
+    }
+    return { open, focus };
+  }
+  function restoreLive({ open, focus }) {
+    const rowIn = (list, id) => document.querySelector(`#${list} .row[data-id="${CSS.escape(id)}"]`);
+    for (const [list, id] of open) { const r = rowIn(list, id); if (r) { r.classList.add("open"); r.setAttribute("aria-expanded", "true"); } }
+    if (!focus || !focus.id) return;
+    let el = null;
+    if (focus.list === "live-body") el = document.querySelector(`#live-body [data-open="${CSS.escape(focus.id)}"]`);
+    else { const r = rowIn(focus.list, focus.id); if (r) el = focus.isRow ? r : focus.attr ? r.querySelector(`[data-${focus.attr}]`) : [...r.querySelectorAll("a, button")].find((x) => x.textContent === focus.text); }
+    if (el) el.focus({ preventScroll: true });
+  }
   function live() {
+    const keep = liveState();
     const { t, on, up, win } = liveSets();
     const link = (e) => `<a href="#e-${esc(e.id)}" data-open="${esc(e.id)}">${esc(e.title)}</a>`;
     let html;
@@ -174,6 +200,7 @@
       return rowHTML(e, { day: dk, time: `Since ${fmtT(s)}<br><span class="r-left">${m < 60 ? m + " min left" : "until " + fmtT(x)}</span>` });
     }).join("") + (extra > 0 ? `<li class="more-row"><a class="textlink" href="#programme" data-today="1">And ${numWord(extra)} more open now, in the programme</a></li>` : "") : `<li class="empty">Nothing open this minute.${up[0] ? ` Next up at ${fmtT(up[0].s)}.` : ""}</li>`;
     $("#next-list").innerHTML = upL.map(({ e, s }) => rowHTML(e, { day: keyOf(s), time: `${fmtT(s)}<br><span class="r-dist">${rel(s, t)}</span>` })).join("") || `<li class="empty">Nothing else on the books.</li>`;
+    restoreLive(keep);
   }
   const nearSel = $("#near");
   nearSel.insertAdjacentHTML("beforeend", Object.keys(NEAR).sort().map((k) => `<option>${esc(k)}</option>`).join(""));
@@ -278,7 +305,7 @@
   };
   document.addEventListener("click", (ev) => {
     const b = ev.target.closest("button, a");
-    if (b && b.dataset.save) { const id = b.dataset.save; saved.has(id) ? saved.delete(id) : saved.add(id); persist(); $$(`[data-save="${CSS.escape(id)}"]`).forEach((x) => (x.textContent = saved.has(id) ? "Remove from my week" : "Save to my week")); toast(saved.has(id) ? "Saved to my week" : "Removed from my week"); if (st.saved && !saved.has(id)) render(); return; }
+    if (b && b.dataset.save) { const id = b.dataset.save; toggleSaved(id); toast(saved.has(id) ? "Saved to my week" : "Removed from my week"); if (st.saved) render(); return; }
     if (b && b.dataset.ics) { const e = EV.find((x) => x.id === b.dataset.ics); ics([slotFor(e, b.dataset.day || (b.closest("#prog") ? st.day : ""))], `${e.id}.ics`); return; }
     if (b && b.dataset.share) { copy(location.origin + location.pathname + "#e-" + b.dataset.share, "Link copied"); return; }
     if (b && b.dataset.open) {
@@ -286,13 +313,14 @@
       openRow(document.getElementById("e-" + b.dataset.open), true); return;
     }
     if (b && b.hasAttribute("data-label")) { const pl = b.closest(".placard"), open = pl.classList.toggle("full"); b.setAttribute("aria-expanded", open); b.textContent = open ? "Fold the label" : "Read the label"; return; }
-    if (b && b.dataset.today) { Object.assign(st, { room: "", day: keyOf(now()), q: "", picks: false }); $("#q").value = ""; render(); return; }
+    if (b && b.dataset.today) { Object.assign(st, { room: "", day: keyOf(now()), q: "", picks: false, free: false, l305: false, night: false, open: false, saved: false }); $("#q").value = ""; render(); return; }
     if (b) return;
     const li = ev.target.closest(".row");
     if (li && !li.classList.contains("open")) openRow(li);
   });
   document.addEventListener("keydown", (ev) => { if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList && ev.target.classList.contains("row")) { ev.preventDefault(); openRow(ev.target); } });
-  persist(); render(); live(); setInterval(live, 60e3);
+  addEventListener("storage", (ev) => { if (ev.key !== KEY && ev.key !== null) return; saved = readSaved(); paintSaved(); if (st.saved) render(); });
+  paintSaved(); render(); live(); setInterval(live, 60e3);
   if (location.hash.startsWith("#e-")) setTimeout(() => openRow(document.getElementById(location.hash.slice(1)), true), 300);
 
   // ---------- plan my vibe ----------

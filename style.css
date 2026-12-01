@@ -249,6 +249,8 @@ strong { font-weight: 500; }
 .pl-meta { margin-top: 8px; color: #b9bfc9; font-size: var(--step-small); }
 .pl-why { margin-top: 14px; max-width: 46ch; line-height: 1.5; }
 .pl-acts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; }
+/* Event actions are tap targets: 44px tall, like every other control. */
+.label .acts .textlink, .pl-acts .textlink { display: inline-flex; align-items: center; min-height: 44px; }
 .picks .textlink:hover { color: #9aa5ff; }
 .pl-mine { color: #9aa5ff; }
 
