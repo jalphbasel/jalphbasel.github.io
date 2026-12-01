@@ -5,7 +5,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const ROOMS = { Art: "ArtBasel", Crib: "CribBasel", Zoe: "ZoeBasel 🇭🇹", Sound: "SoundBasel", Founder: "FounderBasel", Brand: "BrandBasel" };
+  const ROOMS = { Art: "artbasel.", Crib: "cribbasel.", Zoe: "zoebasel 🇭🇹", Sound: "soundbasel.", Founder: "founderbasel.", Brand: "brandbasel." };
   const VIBES = {
     Quiet: "Rooms where you can hear yourself think.",
     Immersive: "Step inside the work instead of standing in front of it.",
@@ -137,7 +137,7 @@
       <span class="r-tags">${tags}</span>
       <div class="label">
         <p class="why">${esc(e.why)}</p>
-        <p class="meta">${esc(ROOMS[e.chapter])}. ${multi(e) ? `${fmtD(d(e.start))} to ${fmtD(d(e.end))}` : `${fmtD(d(e.start))}, ${fmtT(d(e.start))}${e.end ? " to " + fmtT(endOf(e)) : ""}`}. ${esc(e.host)}${e.price ? ". " + esc(e.price) : ""}.${!e.end && !multi(e) ? " No end time posted." : ""}</p>
+        <p class="meta">${esc(ROOMS[e.chapter].replace(/\.$/, ""))}. ${multi(e) ? `${fmtD(d(e.start))} to ${fmtD(d(e.end))}` : `${fmtD(d(e.start))}, ${fmtT(d(e.start))}${e.end ? " to " + fmtT(endOf(e)) : ""}`}. ${esc(e.host)}${e.price ? ". " + esc(e.price) : ""}.${!e.end && !multi(e) ? " No end time posted." : ""}</p>
         <div class="acts">
           ${e.directions ? `<a class="btn btn-small" href="${esc(mapsURL(e))}" target="_blank" rel="noopener">Take me there</a>` : ""}
           ${e.url ? `<a class="textlink" href="${esc(e.url)}" target="_blank" rel="noopener">${host}</a>` : ""}
