@@ -453,7 +453,7 @@
     const at = (side) => { const h = WX[side].hourly, i = h.idx[hourKey(t)]; return i == null ? null : { f: Math.round(h.temperature_2m[i]), c: h.weather_code[i] }; };
     const m = at("main"), b = at("beach");
     if (!m) { el.hidden = true; return; }
-    const until = new Date(t.getTime() + 6 * 3600e3), rain = Math.max(rainAt("main", t, until), rainAt("beach", t, until));
+    const until = new Date(Math.floor((t.getTime() + 6 * 3600e3) / 3600e3) * 3600e3), rain = Math.max(rainAt("main", t, until), rainAt("beach", t, until));
     el.innerHTML = `${m.f}°F / ${toC(m.f)}°C and ${SKY(m.c)} on the mainland${b ? `, ${b.f}°F / ${toC(b.f)}°C on the Beach` : ""}. <span class="when">Rain chance ${rain}% through ${fmtT(until)}.</span>`;
     el.hidden = false;
   }
