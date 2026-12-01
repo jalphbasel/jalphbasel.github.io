@@ -808,7 +808,7 @@ window.JB_EVENTS = [
   "label": "@asapnast",
   "access": "RSVP by email (on the host's post)",
   "price": "",
-  "chapter": "Sound",
+  "chapter": "Brand",
   "why": "Off-White hands the afternoon to A$AP Nast, who hosts P.D.P Sound System on the Maps Backlot in Wynwood. D33J, A$AP Lou, Jammer, Ramsey and Odalys share the decks from 3 to 8. A party that ends at 8 leaves your night open. RSVP by email: the address is on Nast's post. Come while it's still light out.",
   "local": false,
   "vibe": [
