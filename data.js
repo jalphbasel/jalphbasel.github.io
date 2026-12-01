@@ -797,6 +797,28 @@ window.JB_EVENTS = [
   "directions": false
  },
  {
+  "id": "offwhite-nast",
+  "title": "Off-White: A$AP Nast hosts P.D.P Sound System",
+  "start": "2026-12-03T15:00",
+  "end": "2026-12-03T20:00",
+  "venue": "Maps Backlot",
+  "area": "Wynwood",
+  "host": "Off-White / A$AP Nast",
+  "url": "https://www.instagram.com/p/Df-ttBQpuzc/",
+  "label": "@asapnast",
+  "access": "RSVP by email (on the host's post)",
+  "price": "",
+  "chapter": "Sound",
+  "why": "Off-White hands the afternoon to A$AP Nast, who hosts P.D.P Sound System on the Maps Backlot in Wynwood. D33J, A$AP Lou, Jammer, Ramsey and Odalys share the decks from 3 to 8. A party that ends at 8 leaves your night open. RSVP by email: the address is on Nast's post. Come while it's still light out.",
+  "local": false,
+  "vibe": [
+   "Social",
+   "Daytime"
+  ],
+  "top": false,
+  "directions": true
+ },
+ {
   "id": "apple-music-moses",
   "title": "Apple Music x Highsnobiety: music and memory, new work by Gabriel Moses",
   "start": "2026-12-03T15:00",
