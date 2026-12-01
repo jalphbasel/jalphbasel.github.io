@@ -15,6 +15,7 @@
   };
   const DAYS = ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06"];
   const HOP = 30 * 60e3;
+  let WX = null; // weather, filled in by the Open-Meteo block below
   const SITE = "jalphbasel.github.io";
 
   // ---------- time (all Eastern, UTC-5 in December) ----------
@@ -351,15 +352,15 @@
     const keep = pool.filter((e) => ps.inv || !restricted(e));
     const match = (e) => e.vibe.includes(ps.vibe);
     const long = (e) => !multi(e) && endOf(e) - d(e.start) > 4.5 * 3600e3 && !isNight(e);
-    const timed = keep.filter((e) => !multi(e) && !long(e)).map((e) => ({ e, s: d(e.start), t: endOf(e), j: rnd() }));
+    const timed = keep.filter((e) => !multi(e) && !long(e)).map((e) => ({ e, s: d(e.start), t: endOf(e), j: rnd(), w: wetOf(e, d(e.start), endOf(e)) }));
     const route = [];
     const fits = (it) => route.every((r) => it.t.getTime() + HOP <= r.s.getTime() || r.t.getTime() + HOP <= it.s.getTime());
-    const key = (it) => it.t.getTime() + it.j * 240 * 60e3;
+    const key = (it) => it.t.getTime() + it.j * 240 * 60e3 + (it.w >= 50 ? 864e5 : 0); // rain likely: outdoor rooms go last
     for (const it of timed.filter((x) => match(x.e)).sort((x, y) => key(x) - key(y))) if (fits(it)) route.push(it);
     if (route.length < 3) for (const it of timed.filter((x) => !match(x.e)).sort((x, y) => key(x) - key(y))) if (route.length < 3 && fits(it)) route.push({ ...it, off: true });
     route.sort((x, y) => x.s - y.s);
     if (ps.vibe !== "Late") {
-      const shows = keep.filter((e) => multi(e) || long(e)).map((e) => { const [s, t] = windowOn(e, ps.day); return { e, s, t, fill: multi(e) ? "show" : "drop", off: !match(e), j: rnd() + (match(e) ? 0 : 1) }; }).sort((x, y) => x.j - y.j);
+      const shows = keep.filter((e) => multi(e) || long(e)).map((e) => { const [s, t] = windowOn(e, ps.day); const w = wetOf(e, s, t); return { e, s, t, w, fill: multi(e) ? "show" : "drop", off: !match(e), j: rnd() + (match(e) ? 0 : 1) + (w >= 50 ? 3 : 0) }; }).sort((x, y) => x.j - y.j);
       const gaps = []; let c = d(ps.day + "T10:00").getTime();
       for (const r of route) { gaps.push([c, r.s.getTime() - HOP]); c = r.t.getTime() + HOP; }
       gaps.push([c, d(ps.day + "T20:00").getTime()]);
@@ -369,7 +370,7 @@
         for (const sh of shows) {
           if (used.has(sh.e.id) || route.some((r) => r.e.venue === sh.e.venue)) continue;
           const s = Math.max(t0, sh.s.getTime()), t = Math.min(s + 90 * 60e3, sh.t.getTime(), g1);
-          if (t - s >= 60 * 60e3) { route.push({ e: sh.e, s: new Date(s), t: new Date(t), fill: sh.fill, ...(sh.off ? { off: true } : {}) }); used.add(sh.e.id); t0 = t + HOP; }
+          if (t - s >= 60 * 60e3) { route.push({ e: sh.e, s: new Date(s), t: new Date(t), w: sh.w, fill: sh.fill, ...(sh.off ? { off: true } : {}) }); used.add(sh.e.id); t0 = t + HOP; }
         }
       }
       route.sort((x, y) => x.s - y.s);
@@ -400,13 +401,74 @@
     $("#p-route-n").textContent = route.length ? `${numWord(route.length, true)} ${route.length === 1 ? "stop" : "stops"} for ${/^[aeiou]/.test(adj) ? "an" : "a"} ${adj} ${weekday(ps.day)}, in order, below.` : "Nothing fits. Loosen one thing: another mood, or include invite-only.";
     $("#route").innerHTML = route.map((it, i) => {
       const how = it.fill === "show" ? "Open all day; this is just a good slot." : it.fill === "drop" ? `Drop in, open until ${fmtT(endOf(it.e))}.` : it.e.end ? `Until ${fmtT(it.t)}.` : "No end time posted.";
-      return `${i ? `<li class="hop" aria-hidden="true">About 30 minutes to the next one</li>` : ""}<li class="stop${it.fill ? " fill" : ""}"><span class="r-time">${fmtT(it.s)}</span><span><a class="r-title" href="#e-${esc(it.e.id)}" data-open="${esc(it.e.id)}">${esc(it.e.title)}</a><span class="r-where">${esc(it.e.venue)}${it.e.area ? ", " + esc(it.e.area) : ""}. ${how}${it.off ? " A change of pace." : ""} ${esc(it.e.access)}.</span></span></li>`;
+      return `${i ? `<li class="hop" aria-hidden="true">About 30 minutes to the next one</li>` : ""}<li class="stop${it.fill ? " fill" : ""}"><span class="r-time">${fmtT(it.s)}</span><span><a class="r-title" href="#e-${esc(it.e.id)}" data-open="${esc(it.e.id)}">${esc(it.e.title)}</a><span class="r-where">${esc(it.e.venue)}${it.e.area ? ", " + esc(it.e.area) : ""}. ${how}${it.off ? " A change of pace." : ""}${it.w >= 30 ? ` Outdoors: ${it.w}% chance of rain.` : ""} ${esc(it.e.access)}.</span></span></li>`;
     }).join("");
     $("#route-ics").disabled = !route.length; $("#route-poster").disabled = !route.length;
   }
   $("#route-ics").addEventListener("click", () => lastRoute.length && ics(lastRoute.map((r) => ({ e: r.e, s: r.s, t: r.t })), `jalphbasel-${ps.day}.ics`));
   $("#route-share").addEventListener("click", () => copy(`${location.origin}${location.pathname}?plan=${ps.day}.${ps.vibe}.${ps.inv ? 1 : 0}.${ps.seed}#plan`, "Plan link copied"));
   plan();
+
+  // ---------- weather: Open-Meteo (CC BY 4.0), fetched by the visitor's browser, cached 30 minutes ----------
+  // Two points, because the guide groups days by side of the bay: the mainland (Wynwood) and the Beach.
+  const WX_PTS = [[25.8010, -80.1990], [25.7950, -80.1300]];
+  const WX_KEY = "jb-wx", WX_TTL = 30 * 60e3;
+  const toC = (f) => Math.round(((f - 32) * 5) / 9);
+  const hourKey = (t) => new Date(t.getTime() - 5 * 3600e3).toISOString().slice(0, 13) + ":00";
+  const SKY = (c) => (c === 0 ? "clear" : c <= 2 ? "partly cloudy" : c === 3 ? "cloudy" : c <= 48 ? "foggy" : c <= 57 ? "drizzly" : c <= 67 ? "rainy" : c <= 77 ? "cold" : c <= 82 ? "showery" : "stormy");
+  function rainAt(side, s, t) {
+    if (!WX) return 0;
+    const h = WX[side].hourly; let m = 0;
+    for (let x = s.getTime() - (s.getTime() % 3600e3); x < t.getTime(); x += 3600e3) { const i = h.idx[hourKey(new Date(x))]; if (i != null) m = Math.max(m, h.precipitation_probability[i] ?? 0); }
+    return m;
+  }
+  function wetOf(e, s, t) { return e.outdoor ? rainAt(/Beach|Hibiscus/.test(e.area) ? "beach" : "main", s, t) : 0; }
+  async function loadWx() {
+    try { const c = JSON.parse(localStorage.getItem(WX_KEY) || "null"); if (c && Date.now() - c.at < WX_TTL) return c.data; } catch (_) {}
+    const q = new URLSearchParams({
+      latitude: WX_PTS.map((p) => p[0]).join(","), longitude: WX_PTS.map((p) => p[1]).join(","),
+      hourly: "temperature_2m,precipitation_probability,weather_code",
+      daily: "temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+      temperature_unit: "fahrenheit", timezone: "America/New_York", start_date: DAYS[0], end_date: DAYS[DAYS.length - 1],
+    });
+    const r = await fetch("https://api.open-meteo.com/v1/forecast?" + q);
+    if (!r.ok) throw new Error("weather " + r.status);
+    const data = await r.json();
+    try { localStorage.setItem(WX_KEY, JSON.stringify({ at: Date.now(), data })); } catch (_) {}
+    return data;
+  }
+  function paintNowWx() {
+    const el = $("#live-wx"), t = now();
+    if (!WX || t >= WEEK_END) { el.hidden = true; return; }
+    const at = (side) => { const h = WX[side].hourly, i = h.idx[hourKey(t)]; return i == null ? null : { f: Math.round(h.temperature_2m[i]), c: h.weather_code[i] }; };
+    const m = at("main"), b = at("beach");
+    if (!m) { el.hidden = true; return; }
+    const until = new Date(t.getTime() + 6 * 3600e3), rain = Math.max(rainAt("main", t, until), rainAt("beach", t, until));
+    el.innerHTML = `${m.f}°F / ${toC(m.f)}°C and ${SKY(m.c)} on the mainland${b ? `, ${b.f}°F / ${toC(b.f)}°C on the Beach` : ""}. <span class="when">Rain chance ${rain}% through ${fmtT(until)}.</span>`;
+    el.hidden = false;
+  }
+  function paintDayWx() {
+    const dl = WX.main.daily;
+    for (const b of $$("#f-day button, #p-day button")) {
+      const k = b.dataset.d || b.dataset.pd, i = k ? dl.time.indexOf(k) : -1;
+      if (i < 0) continue;
+      const hi = Math.round(dl.temperature_2m_max[i]), lo = Math.round(dl.temperature_2m_min[i]), p = dl.precipitation_probability_max[i] ?? 0;
+      const long = `High ${hi}°F / ${toC(hi)}°C, low ${lo}°F / ${toC(lo)}°C, ${p}% chance of rain`;
+      b.querySelector(".wx")?.remove();
+      const day = b.textContent.trim();
+      b.insertAdjacentHTML("beforeend", `<span class="wx" aria-hidden="true">${hi}° / ${toC(hi)}° · ${p}%</span>`);
+      b.setAttribute("aria-label", `${day}. ${long}`); b.title = long;
+    }
+  }
+  function useWx(data) {
+    const arr = Array.isArray(data) ? data : [];
+    if (arr.length < 2 || !arr[0].hourly || !arr[0].daily) return;
+    const prep = (o) => { o.hourly.idx = {}; o.hourly.time.forEach((k, i) => (o.hourly.idx[k] = i)); return o; };
+    WX = { main: prep(arr[0]), beach: prep(arr[1]) };
+    paintNowWx(); paintDayWx(); plan();
+  }
+  const refreshWx = () => loadWx().then(useWx).catch(() => {}); // no weather is fine: the guide works without it
+  refreshWx(); setInterval(paintNowWx, 60e3); setInterval(refreshWx, WX_TTL);
 
   // ---------- poster: the printed annual, as a story and a square ----------
   const PHOTO = { Quiet: "assets/sunset-bay.jpg", Immersive: "assets/vibrant-art-deco-district-at-night.jpg", Social: "assets/ocean-drive-in-the-miami-beach-art.jpg", Late: "assets/vibrant-art-deco-district-at-night.jpg", Daytime: "assets/miami-overtown-fl-lyric-theater01.jpg" };

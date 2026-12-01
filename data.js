@@ -161,7 +161,8 @@ window.JB_EVENTS = [
    "Social"
   ],
   "top": false,
-  "directions": true
+  "directions": true,
+  "outdoor": true
  },
  {
   "id": "built",
@@ -205,7 +206,8 @@ window.JB_EVENTS = [
    "Daytime"
   ],
   "top": false,
-  "directions": true
+  "directions": true,
+  "outdoor": true
  },
  {
   "id": "island-funk-house",
@@ -228,7 +230,8 @@ window.JB_EVENTS = [
    "Late"
   ],
   "top": true,
-  "directions": true
+  "directions": true,
+  "outdoor": true
  },
  {
   "id": "rice-hotel",
@@ -838,7 +841,8 @@ window.JB_EVENTS = [
    "Daytime"
   ],
   "top": false,
-  "directions": true
+  "directions": true,
+  "outdoor": true
  },
  {
   "id": "apple-music-moses",
@@ -1032,7 +1036,8 @@ window.JB_EVENTS = [
    "Late"
   ],
   "top": false,
-  "directions": true
+  "directions": true,
+  "outdoor": true
  },
  {
   "id": "oak-x",
@@ -1077,7 +1082,8 @@ window.JB_EVENTS = [
    "Daytime"
   ],
   "top": false,
-  "directions": true
+  "directions": true,
+  "outdoor": true
  },
  {
   "id": "exhale",
@@ -1294,7 +1300,8 @@ window.JB_EVENTS = [
    "Late"
   ],
   "top": false,
-  "directions": true
+  "directions": true,
+  "outdoor": true
  },
  {
   "id": "monad",
@@ -1401,7 +1408,8 @@ window.JB_EVENTS = [
    "Late"
   ],
   "top": false,
-  "directions": true
+  "directions": true,
+  "outdoor": true
  },
  {
   "id": "club-shy",
@@ -1488,7 +1496,8 @@ window.JB_EVENTS = [
    "Daytime"
   ],
   "top": false,
-  "directions": true
+  "directions": true,
+  "outdoor": true
  },
  {
   "id": "em-yacht",
