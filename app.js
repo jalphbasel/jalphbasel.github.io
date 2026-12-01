@@ -83,10 +83,20 @@
     try { if (navigator.share && matchMedia("(pointer: coarse)").matches) { await navigator.share({ url: text, title: "jalphbasel." }); return; } await navigator.clipboard.writeText(text); toast(msg); }
     catch (_) { /* share sheet dismissed */ }
   };
-  const sun = $("#sun");
-  const setSun = (on) => { document.documentElement.toggleAttribute("data-sun", on); sun.setAttribute("aria-pressed", on); try { localStorage.setItem("jb-sun", on ? "1" : "0"); } catch (_) {} };
-  try { setSun(localStorage.getItem("jb-sun") === "1"); } catch (_) {}
-  sun.addEventListener("click", () => { const on = sun.getAttribute("aria-pressed") !== "true"; setSun(on); toast(on ? "Sunlight mode on: brighter, bolder" : "Sunlight mode off"); });
+  // Three looks: light (default), Sunlight (outdoors) and Dark. With no choice saved, follow the phone's setting.
+  const sun = $("#sun"), dark = $("#dark"), sysDark = matchMedia("(prefers-color-scheme: dark)"), themeMeta = $('meta[name="theme-color"]');
+  const savedTheme = () => { try { const t = localStorage.getItem("jb-theme"); if (t) return t; if (localStorage.getItem("jb-sun") === "1") return "sun"; } catch (_) {} return null; };
+  const theme = () => savedTheme() || (sysDark.matches ? "dark" : "light");
+  const applyTheme = (t) => {
+    const r = document.documentElement; r.toggleAttribute("data-sun", t === "sun"); r.toggleAttribute("data-dark", t === "dark");
+    sun.setAttribute("aria-pressed", t === "sun"); dark.setAttribute("aria-pressed", t === "dark");
+    if (themeMeta) themeMeta.content = t === "dark" ? "#0a0e2e" : t === "sun" ? "#ffffff" : "#eef0f3";
+  };
+  const setTheme = (t) => { try { localStorage.setItem("jb-theme", t); localStorage.removeItem("jb-sun"); } catch (_) {} applyTheme(t); };
+  applyTheme(theme());
+  if (sysDark.addEventListener) sysDark.addEventListener("change", () => { if (!savedTheme()) applyTheme(theme()); });
+  sun.addEventListener("click", () => { const on = theme() !== "sun"; setTheme(on ? "sun" : "light"); toast(on ? "Sunlight mode on: brighter, bolder" : "Sunlight mode off"); });
+  dark.addEventListener("click", () => { const on = theme() !== "dark"; setTheme(on ? "dark" : "light"); toast(on ? "Dark mode on" : "Dark mode off"); });
 
   // ---------- calendar (.ics) ----------
   const icsT = (dt) => dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");

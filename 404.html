@@ -8,8 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var t=null;try{t=localStorage.getItem("jb-theme");if(!t&&localStorage.getItem("jb-sun")==="1")t="sun"}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";var r=document.documentElement;if(t==="sun")r.setAttribute("data-sun","");if(t==="dark")r.setAttribute("data-dark","")})();</script>
 <style>
 :root { --bg: #eef0f3; --ink: #0b0c0e; --accent: #1f2de6; --m: clamp(20px, 3.3vw, 48px); }
+:root[data-dark] { --bg: #0a0e2e; --ink: #eef0f3; color-scheme: dark; }
+:root[data-sun] { --bg: #ffffff; --ink: #000000; }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; background: var(--bg); color: var(--ink); font: 400 clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem)/1.5 "Hanken Grotesk", system-ui, sans-serif; padding: var(--m); }
 h1 { font-size: clamp(2.5rem, 1rem + 6vw, 6rem); line-height: 0.95; letter-spacing: -0.045em; font-weight: 500; margin: 18vh 0 24px; max-width: 12ch; }
