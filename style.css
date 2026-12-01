@@ -89,6 +89,7 @@ strong { font-weight: 500; }
 .live-body { margin-top: 10px; font-size: var(--step-lead); line-height: 1.35; letter-spacing: -0.015em; }
 .live-body a { font-weight: 500; }
 .live-body .when { color: var(--muted); }
+.hero-title .ty { color: var(--muted); }
 .live-wx { margin-top: 12px; font-size: var(--step-body); line-height: 1.4; }
 .live-wx .when { color: var(--muted); }
 .tog .wx { display: block; font-size: 0.78em; font-weight: 400; line-height: 1.2; color: var(--muted); }
@@ -102,6 +103,7 @@ strong { font-weight: 500; }
 .mask .ln { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .mask .ln > span { display: block; transform: translateY(105%); animation: rise 900ms var(--ease-out) forwards; }
 .mask .ln:nth-child(2) > span { animation-delay: 110ms; }
+.mask .ln:nth-child(3) > span { animation-delay: 220ms; }
 @keyframes rise { to { transform: none; } }
 
 /* intro */
